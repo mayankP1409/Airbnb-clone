@@ -1,0 +1,130 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add home to Airbnb</title>
+</head>
+<body>
+    <header>
+    <h1> Register your home here </h1>
+    </header>
+    <main>
+  <form action="/host/add-home" method="POST"> 
+    <input type="text" name="housename" placeholder="Enter the name of your house" />
+    <input type="submit" />
+    </form>
+    </main>
+  
+</body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Home to Airbnb</title>
+  <link rel="stylesheet" href="/output.css" /> -->
+
+  <%- include('../partials/head')%>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+  <!-- Header / Navbar -->
+  <!-- <header class="bg-red-500 text-white p-4 shadow-md">
+    <nav class="container mx-auto flex justify-between items-center">
+      <ul class="flex space-x-4">
+        <li>
+          <a href="/" class="hover:bg-red-400 py-2 px-4 rounded transition duration-300">
+            Go to Home
+          </a>
+        </li>
+        <li>
+          <a href="/host/add-home" class="hover:bg-red-400 py-2 px-4 rounded transition duration-300">
+            Add Home
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header> -->
+
+  <%- include('../partials/nav')  %>
+
+  <!-- Main Content -->
+  <main class="container mx-auto max-w-xl bg-white shadow-lg rounded-lg p-8 mt-12">
+
+    <h1 class="text-3xl font-bold text-red-500 text-center mb-6"><%= editing ? "Edit" : "Register"%>
+       Your Home
+    </h1>
+
+    <form action="/host/<%= editing ? "edit-home" : "add-home"%>" method="POST" class="space-y-6">
+      <div>
+        <input type="hidden" name="id" value="<%= editing ? home._id :  ''%>">
+        <input
+          type="text"
+          id="houseName"
+          name="houseName"
+          value="<%= editing ? home.houseName :  ''%>"
+          placeholder="Enter the name of your house"
+          required
+          class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-400"
+        />
+
+         <input
+          type="text"
+          name="price"
+          value="<%= editing ? home.price :  ''%>"
+          placeholder="Price per night"
+          required
+          class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-400"
+        />
+
+         <input
+          type="text"
+          name="location"
+          value="<%= editing ? home.location :  ''%>"
+          placeholder="location"
+          required
+          class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-400"
+        />
+
+         <input
+          type="text"
+          name="rating"
+          value="<%= editing ? home.rating :  ''%>"
+          placeholder="Rating"
+          required
+          class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-400"
+        />
+
+         <input
+          type="text"
+          name="photoUrl"
+          value="<%= editing ? home.photoUrl :  ''%>"
+          placeholder="Enter Photo Url"
+          required
+          class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-400"
+        />
+
+        <textarea
+          type="text"
+          name="description"
+          placeholder="describe your home"
+          required
+          class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-400"
+        ><%= editing ? home.description :  ''%></textarea>
+      </div>
+
+      <input  type="submit" value = "<%= editing ? "update Home" : "Add Home"%>" class="w-full bg-red-500 text-white py-3 rounded-lg font-semibold hover:bg-red-600 transition duration-300"/>
+    </form>
+
+  </main>
+
+</body>
+
+</html>

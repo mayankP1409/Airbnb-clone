@@ -1,0 +1,76 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airbnb Home</title>
+  <link rel="stylesheet" href="/output.css"> -->
+<%- include('../partials/head')%>
+  </head>
+
+  <body>
+
+    <%- include('../partials/nav')%>
+      <!-- <header class=" bg-red-500 text-white p-4 shadow-md">
+    <nav class=" container mx-auto flex justify-between items-center">
+      <ul class="flex space-x-4">
+        <li>
+          <a href="/" class="hover:bg-red-400 py-2 px-4 rounded transition duration-300">Go to Home</a>
+        </li>
+        <li>
+          <a href="/host/add-home" class="hover:bg-red-400 py-2 px-4 rounded transition duration-300">Add Home</a>
+        </li>
+      </ul>
+    </nav>
+  </header> -->
+
+      <main class="container mx-auto bg-white shadow-lg rounded-lg p-8 mt-10 max-w-xl">
+        <h2 class="text-3xl text-red-500 font-bold text-center mb-6">
+          welcome to Airbnb Index page:
+        </h2>
+        <!-- <ul class="space-y-4">
+      <% registeredHomes.forEach(home=> { %>
+        <li class="bg-gray-100 p-4 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+          <span class=" text-lg text-gray-800">
+            <%= home.houseName %>
+          </span>
+
+        </li>
+        <% }) %>
+    </ul> -->
+
+        <div class="flex flex-wrap justify-center gap-6">
+          <% registeredHomes.forEach(home=> { %>
+            <div
+              class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition duration-300 w-full max-w-sm  ">
+              <img
+                src="<%= home.photoUrl %>"
+                alt="<%= home.houseName %>" class="w-full h-48 object-cover ">
+              <div class="p-4">
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">
+                  <%= home.houseName %>
+                </h3>
+                <p class="text-gray-600 mb-2"><i class="fas fa-map-marker-alt mr-2"></i>
+                  <%= home.location %>
+                </p>
+                <div class="flex justify-between items-center mb-2">
+                  <span class="text-lg font-bold text-gray-600">Rs<%= home.price %> / night</span>
+                  <div class="flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" color="currentColor" fill="yellow" stroke="#141B34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13.7276 3.44418L15.4874 6.99288C15.7274 7.48687 16.3673 7.9607 16.9073 8.05143L20.0969 8.58575C22.1367 8.92853 22.6167 10.4206 21.1468 11.8925L18.6671 14.3927C18.2471 14.8161 18.0172 15.6327 18.1471 16.2175L18.8571 19.3125C19.417 21.7623 18.1271 22.71 15.9774 21.4296L12.9877 19.6452C12.4478 19.3226 11.5579 19.3226 11.0079 19.6452L8.01827 21.4296C5.8785 22.71 4.57865 21.7522 5.13859 19.3125L5.84851 16.2175C5.97849 15.6327 5.74852 14.8161 5.32856 14.3927L2.84884 11.8925C1.389 10.4206 1.85895 8.92853 3.89872 8.58575L7.08837 8.05143C7.61831 7.9607 8.25824 7.48687 8.49821 6.99288L10.258 3.44418C11.2179 1.51861 12.7777 1.51861 13.7276 3.44418Z" />
+</svg>
+                    <span class="text-gray-700">
+                      <%= home.rating %>
+                    </span>
+                  </div>
+                </div>
+                <button class="bg-green-300 p-2">Book</button>
+              </div>
+            </div>
+            <% }) %>
+        </div>
+      </main>
+  </body>
+
+  </html>
